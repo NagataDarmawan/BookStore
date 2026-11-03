@@ -1,0 +1,37 @@
+
+import {
+    IsOptional,
+    IsString,
+    IsUUID,
+    MaxLength,
+} from "class-validator";
+
+export class UpdateCustomerAddressDto {
+    @IsOptional()
+    @IsUUID('4', { message: "ID Customer harus berupa UUID v4 yang valid" })
+    readonly customerId?: string;
+
+    @IsOptional()
+    @IsString({ message: "Nama penerima harus berupa teks" })
+    @MaxLength(150, { message: "Nama penerima maksimal 150 karakter" })
+    readonly recipientName?: string;
+
+    @IsOptional()
+    @IsString({ message: "No HP harus berupa teks" })
+    @MaxLength(20, { message: "No HP maksimal 20 karakter" })
+    readonly phone?: string;
+
+    @IsOptional()
+    @IsString({ message: "Alamat harus berupa teks" })
+    readonly address?: string;
+
+    @IsOptional()
+    @IsString({ message: "Kota harus berupa teks" })
+    @MaxLength(100, { message: "Kota maksimal 100 karakter" })
+    readonly city?: string;
+
+    @IsOptional()
+    @IsString({ message: "Kode pos harus berupa teks" })
+    @MaxLength(10, { message: "Kode pos maksimal 10 karakter" })
+    readonly postalCode?: string;
+}
