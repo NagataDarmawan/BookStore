@@ -1,10 +1,11 @@
-
 import {
   Entity,
   JoinColumn,
   ManyToOne,
   PrimaryColumn,
 } from 'typeorm';
+
+import type { Relation } from 'typeorm';
 
 import { Book } from '../../books/entities/book.entity.js';
 import { Author } from '../../authors/entities/author.entity.js';
@@ -19,9 +20,9 @@ export class BookAuthor {
 
   @ManyToOne(() => Book, (book) => book.bookAuthors)
   @JoinColumn({ name: 'book_id' })
-  book: Book;
+  book: Relation<Book>;
 
   @ManyToOne(() => Author, (author) => author.bookAuthors)
   @JoinColumn({ name: 'author_id' })
-  author: Author;
+  author: Relation<Author>;
 }

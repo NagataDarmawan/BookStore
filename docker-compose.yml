@@ -1,0 +1,19 @@
+services:
+  # Konfigurasi untuk container database
+  postgres-db:
+    image: postgres:16-alpine # Menggunakan versi PostgreSQL 16 Alpine yang sangat ringan
+    container_name: bookstore-api-postgres-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: bookstore-api
+    ports:
+      # Format: "PortKomputerHost:PortContainerDalam"
+      - "5433:5432"
+    volumes:
+      # Menyimpan data database ke volume disk laptop agar data tidak hilang saat container dimatikan
+      - postgres_data_volume:/var/lib/postgresql/data
+
+volumes:
+  postgres_data_volume:

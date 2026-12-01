@@ -1,4 +1,3 @@
-
 import {
   Column,
   CreateDateColumn,
@@ -8,6 +7,8 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+
+import type { Relation } from 'typeorm';
 
 import { CustomerAddress } from '../../customer-addresses/entities/customer-address.entity.js';
 import { Order } from '../../orders/entities/order.entity.js';
@@ -26,11 +27,17 @@ export class Customer {
   @Column({ type: 'varchar', length: 20 })
   phone: string;
 
-  @OneToMany(() => CustomerAddress, (address) => address.customer)
-  addresses: CustomerAddress[];
+  @OneToMany(
+    () => CustomerAddress,
+    (address) => address.customer,
+  )
+  addresses: Relation<CustomerAddress[]>;
 
-  @OneToMany(() => Order, (order) => order.customer)
-  orders: Order[];
+  @OneToMany(
+    () => Order,
+    (order) => order.customer,
+  )
+  orders: Relation<Order[]>;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
@@ -39,5 +46,5 @@ export class Customer {
   updatedAt: Date;
 
   @DeleteDateColumn({ name: 'deleted_at', nullable: true })
-  deletedAt: Date | null;
+  deletedAt: Date;
 }

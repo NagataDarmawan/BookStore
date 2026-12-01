@@ -1,30 +1,41 @@
-
+import { Type } from 'class-transformer';
 import {
-    IsNotEmpty,
-    IsNumber,
-    IsString,
-    IsUUID,
-    MaxLength,
-    Min,
-} from "class-validator";
+  ArrayMinSize,
+  IsArray,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  Min,
+  ValidateNested,
+} from 'class-validator';
+
+export class CheckoutOrderItemDto {
+  @IsNotEmpty({ message: 'ID buku harus diisi' })
+  @IsUUID('4', { message: 'ID buku harus berupa UUID v4 yang valid' })
+  readonly bookId: string;
+
+  @IsNotEmpty({ message: 'Jumlah buku harus diisi' })
+  @IsInt({ message: 'Jumlah buku harus berupa bilangan bulat' })
+  @Min(1, { message: 'Jumlah buku minimal 1' })
+  readonly quantity: number;
+}
 
 export class CreateOrderDto {
-    @IsNotEmpty({ message: "ID Customer harus di isi" })
-    @IsUUID('4', { message: "ID Customer harus berupa UUID v4 yang valid" })
-    readonly customerId: string;
+  @IsNotEmpty({ message: 'ID Customer harus diisi' })
+  @IsUUID('4', { message: 'ID Customer harus berupa UUID v4 yang valid' })
+  readonly customerId: string;
 
-    @IsNotEmpty({ message: "Nomor pesanan harus di isi" })
-    @IsString({ message: "Nomor pesanan harus berupa teks" })
-    @MaxLength(50, { message: "Nomor pesanan maksimal 50 karakter" })
-    readonly orderNumber: string;
+  @IsOptional()
+  @IsString({ message: 'Metode pembayaran harus berupa teks' })
+  @MaxLength(50, { message: 'Metode pembayaran maksimal 50 karakter' })
+  readonly paymentMethod?: string;
 
-    @IsNotEmpty({ message: "Status pesanan harus di isi" })
-    @IsString({ message: "Status pesanan harus berupa teks" })
-    @MaxLength(30, { message: "Status pesanan maksimal 30 karakter" })
-    readonly status: string;
-
-    @IsNotEmpty({ message: "Total pesanan harus di isi" })
-    @IsNumber({}, { message: "Total pesanan harus berupa angka" })
-    @Min(0, { message: "Total pesanan tidak boleh kurang dari 0" })
-    readonly totalAmount: number;
+  @IsArray({ message: 'Items pesanan harus berupa array' })
+  @ArrayMinSize(1, { message: 'Minimal harus membeli 1 buku' })
+  @ValidateNested({ each: true })
+  @Type(() => CheckoutOrderItemDto)
+  readonly items: CheckoutOrderItemDto[];
 }

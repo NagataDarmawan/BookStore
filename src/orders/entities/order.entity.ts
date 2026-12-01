@@ -1,4 +1,3 @@
-
 import {
   Column,
   CreateDateColumn,
@@ -10,6 +9,8 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+
+import type { Relation } from 'typeorm';
 
 import { Customer } from '../../customers/entities/customer.entity.js';
 import { OrderItem } from '../../order-items/entities/order-item.entity.js';
@@ -35,16 +36,16 @@ export class Order {
 
   @ManyToOne(() => Customer, (customer) => customer.orders)
   @JoinColumn({ name: 'customer_id' })
-  customer: Customer;
+  customer: Relation<Customer>;
 
   @OneToMany(() => OrderItem, (orderItem) => orderItem.order)
-  orderItems: OrderItem[];
+  orderItems: Relation<OrderItem[]>;
 
   @OneToOne(() => Payment, (payment) => payment.order)
-  payment: Payment;
+  payment: Relation<Payment>;
 
   @OneToOne(() => Shipment, (shipment) => shipment.order)
-  shipment: Shipment;
+  shipment: Relation<Shipment>;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
