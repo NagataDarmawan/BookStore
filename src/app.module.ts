@@ -16,6 +16,10 @@ import { PaymentsModule } from './payments/payments.module.js';
 import { ShipmentsModule } from './shipments/shipments.module.js';
 
 import { LogMiddlewareMiddleware } from './middlewares/log-middleware/log-middleware.middleware.js';
+import { UsersModule } from './users/users.module.js';
+import { RolesModule } from './roles/roles.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -40,7 +44,7 @@ import { LogMiddlewareMiddleware } from './middlewares/log-middleware/log-middle
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_DATABASE'),
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: false,
       }),
     }),
 
@@ -55,6 +59,11 @@ import { LogMiddlewareMiddleware } from './middlewares/log-middleware/log-middle
     OrderItemsModule,
     PaymentsModule,
     ShipmentsModule,
+    UsersModule,
+    RolesModule,
+    PermissionsModule,
+    AuthModule,
+
   ],
 })
 export class AppModule implements NestModule {
